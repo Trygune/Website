@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import * as motion from 'motion/react-client'
 
 import { getSkills } from '@/services/skills'
 
@@ -63,31 +64,76 @@ const Skills = async () => {
               {/* Skills */}
               <div className="mt-6 space-y-5">
                 {categorySkills.map((skill) => (
-                  <div key={skill.id}>
+                  <div
+                    className="
+        group rounded-2xl border bg-card/70 p-4
+        shadow-sm backdrop-blur-sm
+        transition-all duration-300
+        hover:-translate-y-0.5
+        hover:border-primary/30
+        hover:shadow-md
+      "
+                    key={skill.id}
+                  >
+                    {/* Header */}
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-muted/20">
-                          <span className="text-[10px] font-semibold uppercase">
+                        {/* Icon */}
+                        <div
+                          className="
+              flex size-10 shrink-0 items-center justify-center
+              rounded-xl border border-primary/15
+              bg-primary/[0.07] text-primary
+              transition-colors duration-300
+              group-hover:bg-primary/10
+            "
+                        >
+                          <span className="text-xs font-bold uppercase tracking-wide">
                             {skill.icon.slice(0, 2)}
                           </span>
                         </div>
 
-                        <span className="truncate text-sm font-medium">
+                        {/* Name */}
+                        <span className="truncate text-sm font-semibold tracking-tight">
                           {skill.name}
                         </span>
                       </div>
 
-                      <span className="shrink-0 text-xs text-muted-foreground">
+                      {/* Percentage */}
+                      <span
+                        className="
+            shrink-0 rounded-lg bg-muted/70
+            px-2.5 py-1.5 text-xs font-semibold
+            tabular-nums text-muted-foreground
+            transition-colors duration-300
+            group-hover:text-primary
+          "
+                      >
                         {skill.percent}%
                       </span>
                     </div>
 
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full rounded-full bg-foreground transition-all duration-500"
-                        style={{
-                          width: `${skill.percent}%`,
+                    {/* Progress */}
+                    <div
+                      role="progressbar"
+                      aria-label={`سطح تسلط به ${skill.name}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={skill.percent}
+                      className="mt-5 h-1.5 overflow-hidden rounded-full bg-muted"
+                    >
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.percent}%` }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.9,
+                          ease: 'easeOut',
                         }}
+                        className="
+            h-full rounded-full bg-primary
+            shadow-[0_0_10px] shadow-primary/20
+          "
                       />
                     </div>
                   </div>

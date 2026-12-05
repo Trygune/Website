@@ -13,7 +13,26 @@ const AppLayout = ({ children }: AppLayoutProps) => {
       <ScrollToTop />
       <SectionNavigation />
       <Navbar />
-      <main className="w-full max-w-7xl mx-auto px-4">{children}</main>
+      <main className="w-full px-4">
+        {/* Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+        >
+          <div className="absolute -left-40 top-0 size-[500px] rounded-full bg-primary/[0.07] blur-[120px]" />
+          <div className="absolute -bottom-40 right-0 size-[450px] rounded-full bg-primary/[0.06] blur-[120px]" />
+
+          <div
+            className="absolute inset-0 opacity-[0.035]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
+        </div>
+        <div className="mx-auto w-full max-w-7xl">{children}</div>
+      </main>
       <Footer />
     </div>
   )
